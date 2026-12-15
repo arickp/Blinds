@@ -1,0 +1,97 @@
+@model Blinds.Controllers.UsageReport
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "API Usage";
+}
+<h1>API Usage</h1>
+<p>Google requests observed by Blinds since tracking began. Days and months use UTC. Refresh to update.</p>
+@if (TempData["UsageError"] is string error) { <p class="alert alert-danger" role="alert">@error</p> }
+@if (TempData["UsageSaved"] is string saved) { <p class="alert alert-success" role="status">@saved</p> }
+<div class="row g-3 mb-4">
+@foreach (var budget in Model.Budgets)
+{
+    var name = budget.Service;
+    var today = Model.Count(name, Model.Today, Model.Today.AddDays(1));
+    var month = Model.Count(name, Model.Month, Model.Month.AddMonths(1));
+    var cost = budget.EstimatedUsd(month);
+    <div class="col-xl-6">
+        <section class="border rounded p-3 h-100">
+            <h2 class="h5">Google @name</h2>
+            <p class="small text-body-secondary">@(name == "Places" ? "Address predictions · browser reports" : "Travel time, mileage and admin route checks")</p>
+            @if (budget.Paused) { <p class="badge text-bg-secondary">Autocomplete paused</p> }
+            <div class="row mb-3">
+                <div class="col">Today<strong class="d-block fs-4">@today.ToString("N0")</strong></div>
+                <div class="col">This month<strong class="d-block fs-4">@month.ToString("N0")</strong></div>
+                <div class="col">Est. USD<strong class="d-block fs-4">@(cost?.ToString("N2") ?? "—")</strong></div>
+            </div>
+            @if (budget.MonthlyAllowance > 0)
+            {
+                var percent = month * 100m / budget.MonthlyAllowance;
+                <progress class="w-100" aria-label="@name allowance used" max="@budget.MonthlyAllowance" value="@Math.Min(month, budget.MonthlyAllowance)"></progress>
+                <p class="@(budget.Warn(month) ? "alert alert-warning" : "")">
+                    @(budget.Warn(month) ? "Usage warning · " : "")@percent.ToString("N1")% of @budget.MonthlyAllowance.ToString("N0") requests
+                </p>
+            }
+            else { <p class="text-body-secondary">No monthly allowance set</p> }
+            <details>
+                <summary>Usage settings</summary>
+                <form asp-action="Save" method="post" class="mt-2">
+                    <input type="hidden" name="Service" value="@name" />
+                    <label class="d-block mb-2">Monthly free requests (0 disables warnings)
+                        <input type="number" name="MonthlyAllowance" min="0" max="1000000000" required value="@budget.MonthlyAllowance" class="form-control" />
+                    </label>
+                    <label class="d-block mb-2">Warn at (%) of allowance
+                        <span class="input-group">
+                            <input aria-describedby="WarnPercent-hint-@name" type="number" name="WarnPercent" min="1" max="100" required value="@budget.WarnPercent" class="form-control" />
+                            <span class="input-group-text" aria-hidden="true">%</span>
+                        </span>
+                        <small id="WarnPercent-hint-@name" class="form-text">Enter 80 for 80%. Use a whole number from 1 to 100.</small>
+                    </label>
+                    <label class="d-block mb-2">USD per 1,000 extra requests (optional)
+                        <input inputmode="decimal" name="PricePerThousand" value="@budget.PricePerThousand" class="form-control" />
+                    </label>
+                    @if (name == "Places")
+                    {
+                        <label class="d-block mb-2"><input type="checkbox" name="Paused" value="true" checked="@budget.Paused" />
+                            Pause autocomplete on new page loads</label>
+                        <p class="small">Manual entry and driving directions stay available.</p>
+                    }
+                    <button class="btn btn-primary">Save @name settings</button>
+                </form>
+            </details>
+        </section>
+    </div>
+}
+</div>
+<h2 class="h4">Request history</h2>
+<p class="small"><span class="usage-dot places-bar"></span> Places &nbsp; <span class="usage-dot routes-bar"></span> Routes</p>
+@if (Model.Days.Count == 0) { <p>No requests recorded yet. Earlier activity is unavailable.</p> }
+<div class="row g-3">
+@foreach (var monthly in new[] { false, true })
+{
+    var rows = Enumerable.Range(0, monthly ? 6 : 14).Select(offset => {
+        var start = monthly ? Model.Month.AddMonths(-offset) : Model.Today.AddDays(-offset);
+        var end = monthly ? start.AddMonths(1) : start.AddDays(1);
+        return new { Label = start.ToString(monthly ? "MMM yyyy" : "MMM d"),
+            Places = Model.Count("Places", start, end), Routes = Model.Count("Routes", start, end) };
+    }).ToList();
+    var peak = Math.Max(1, rows.Max(r => Math.Max(r.Places, r.Routes)));
+    <section class="col-lg-6">
+        <h3 class="h6">@(monthly ? "Last six months" : "Last 14 days")</h3>
+        <table class="table table-sm small align-middle">
+            <thead><tr><th>Period</th><th>Places</th><th>Routes</th></tr></thead>
+            <tbody>
+            @foreach (var row in rows)
+            {
+                <tr><th scope="row">@row.Label</th>
+                    <td style="width:34%">@row.Places.ToString("N0")<div class="usage-bar places-bar" style="width:@(100 * row.Places / peak)%"></div></td>
+                    <td style="width:34%">@row.Routes.ToString("N0")<div class="usage-bar routes-bar" style="width:@(100 * row.Routes / peak)%"></div></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </section>
+}
+</div>
+<p class="small text-body-secondary">Counts include attempts and can miss browser reports. Estimates use the allowance and single rate you enter. Google may group traffic or price different requests separately. Warnings appear here only and do not cap charges.
+<a href="https://console.cloud.google.com/google/maps-apis/metrics">Google metrics</a> · <a href="https://console.cloud.google.com/billing">Check billing</a></p>

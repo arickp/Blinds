@@ -1,0 +1,15 @@
+@using Microsoft.EntityFrameworkCore
+@inject Blinds.Data.BlindsDbContext Db
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@inject Microsoft.Extensions.Configuration.IConfiguration Settings
+@{
+    var key = Settings[Constants.GooglePlacesBrowserKey];
+}
+@* Refuse accidental reuse of the private server key, even if both settings are populated. *@
+@if (!string.IsNullOrWhiteSpace(key) && key.Trim() != Settings[Constants.GoogleRoutesApiKey]?.Trim()
+    && !await Db.ApiBudgets.AsNoTracking().AnyAsync(b => b.Service == "Places" && b.Paused))
+{
+    <script src="~/js/address-suggestions.js" asp-append-version="true" data-browser-key="@key.Trim()"
+            data-counter="@Url.Content("~/usage/places")" data-token="@Antiforgery.GetAndStoreTokens(Context).RequestToken"
+            data-fallback="@T["Suggestions unavailable. Enter the address manually."]"></script>
+}

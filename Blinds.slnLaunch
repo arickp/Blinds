@@ -1,0 +1,9 @@
+[
+  {
+    "Name": "Blinds + quote worker",
+    "Projects": [
+      { "Path": "Blinds.Quotes.Functions\\Blinds.Quotes.Functions.csproj", "Action": "Start" },
+      { "Path": "Blinds\\Blinds.csproj", "Action": "Start" }
+    ]
+  }
+]

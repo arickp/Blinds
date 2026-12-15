@@ -1,0 +1,14 @@
+@model BlindMeasurementsInput
+
+<div class="mb-3">
+    <label asp-for="Width" class="form-label">@T["Width (inches)"]</label>
+    <input asp-for="Width" inputmode="decimal" class="form-control" />
+    <span asp-validation-for="Width" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Height" class="form-label">@T["Height (inches)"]</label>
+    <input asp-for="Height" inputmode="decimal" class="form-control" />
+    <span asp-validation-for="Height" class="text-danger"></span>
+</div>
+
+<partial name="_BlindOptions" model="Model" />

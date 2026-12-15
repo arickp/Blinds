@@ -1,0 +1,47 @@
+@model IReadOnlyList<Blind>
+@{
+    ViewData["Title"] = T["Saved blinds"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">@T["Saved blinds"]</h1>
+    <a asp-action="Create" class="btn btn-primary">@T["Add blind"]</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>@T["No blinds have been added yet."]</p>
+}
+else
+{
+    <div class="table-responsive"><table class="table align-middle">
+        <thead>
+            <tr>
+                <th scope="col">@T["Room"]</th>
+                <th scope="col">@T["Width (inches)"]</th>
+                <th scope="col">@T["Height (inches)"]</th>
+                <th scope="col">Type</th>
+                <th scope="col">Material</th>
+                <th scope="col">Motorized</th>
+                <th scope="col">@T["Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var blind in Model)
+            {
+                <tr>
+                    <td>@blind.Room</td>
+                    <td>@blind.Width.ToString("0.##")</td>
+                    <td>@blind.Height.ToString("0.##")</td>
+                    <td>@(blind.Material?.Style ?? "—")</td>
+                    <td>@(blind.Material?.Name ?? "Choose material") @(blind.Material?.Active == false ? "(unavailable)" : "")</td>
+                    <td>@(blind.Motorized ? "Yes" : "No")</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@blind.Id" class="btn btn-sm btn-outline-primary"
+                           aria-label="@T["Edit measurements for {0}", blind.Room]">@T["Edit"]</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table></div>
+}

@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+.vs/
+**/local.settings.json
+**/*.pubxml.user
+*.user
+*.log
+CustomerEmail.sql
+AzureSchema.sql
+*.zip
+/Backup/
+/UpgradeLog.htm
+/Blinds/Properties/PublishProfiles/
+/*.sql
+/Screenshots/Bookings.png
+/Screenshots/Request-a-quote.png
+/Screenshots/*.pdf

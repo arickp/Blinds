@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = T["Home"];
+}
+
+<section class="blinds-hero" aria-labelledby="home-title">
+    <div class="blinds-hero-copy">
+        <h1 id="home-title">@T["Plan your blinds, room by room"]</h1>
+        <p>@T["Enter the width and height of each blind in inches. Include multiple rooms in one quote request."]</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn blinds-quote-link" asp-controller="Quotes" asp-action="Index">@T["Request a quote"]</a>
+            <a class="btn blinds-list-link" asp-controller="Blinds" asp-action="Index">@T["View saved blinds"]</a>
+        </div>
+    </div>
+    <img class="blinds-hero-image" src="~/images/living-room-blinds.webp" asp-append-version="true"
+         width="1200" height="900" alt="@T["Daylight filtering through wood blinds in a living room"]" />
+</section>

@@ -1,0 +1,85 @@
+@model InstallationSettings
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Transportation";
+}
+
+<h1>Transportation</h1>
+<partial name="_SettingsFeedback" />
+<form asp-action="SaveTransportation" method="post" class="mb-4">
+    <fieldset class="border rounded p-3 mt-4" id="travel-pricing">
+        <legend class="float-none w-auto px-2 fs-5">Price per mile traveled</legend>
+        <label class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" name="TravelEnabled" value="true" checked="@Model.TravelEnabled" />
+            Charge for travel to the customer’s home
+        </label>
+        <p>Mileage runs from headquarters to the customer’s home and back, regardless of nearby jobs. The flat fee applies once per visit.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="fuel" class="form-label">Fuel price (USD)</label>
+                <div class="input-group">
+                    <input class="form-control" id="fuel" name="FuelPriceUsd" inputmode="decimal" required value="@Model.FuelPriceUsd.ToString("0.####")" />
+                    <select class="form-select" name="FuelPerLiter" aria-label="Fuel price unit">
+                        <option value="false" selected="@(!Model.FuelPerLiter)">per US gallon</option>
+                        <option value="true" selected="@Model.FuelPerLiter">per liter</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="efficiency" class="form-label">Average fuel efficiency</label>
+                <div class="input-group">
+                    <input class="form-control" id="efficiency" name="FuelEfficiency" inputmode="decimal" required value="@Model.FuelEfficiency.ToString("0.####")" />
+                    <select class="form-select" name="LitersPer100Km" aria-label="Efficiency unit">
+                        <option value="false" selected="@(!Model.LitersPer100Km)">miles per US gallon</option>
+                        <option value="true" selected="@Model.LitersPer100Km">liters per 100 km</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label for="travel-flat" class="form-label">Flat markup per visit (USD)</label>
+                <input class="form-control" id="travel-flat" name="TravelFlatUsd" inputmode="decimal" required value="@Model.TravelFlatUsd" />
+            </div>
+            <div class="col-md-6">
+                <label for="travel-percent" class="form-label">Fuel cost markup (%)</label>
+                <span class="input-group">
+                    <input aria-describedby="TravelMarkupPercent-hint" class="form-control" id="travel-percent" name="TravelMarkupPercent" inputmode="decimal" required value="@Model.TravelMarkupPercent.ToString("0.####")" />
+                    <span class="input-group-text" aria-hidden="true">%</span>
+                </span>
+                <small id="TravelMarkupPercent-hint" class="form-text">Enter 25 for 25% or 0.25 for a quarter of a percent.</small>
+            </div>
+        </div>
+    </fieldset>
+    <button class="btn btn-primary mt-3" type="submit">Save transportation settings</button>
+</form>
+
+<section class="border rounded p-3 mb-4" aria-labelledby="calculator-heading">
+    <h2 class="h4" id="calculator-heading">Travel Price Calculator</h2>
+    <p id="example-note"><strong>Example only.</strong> Try a distance using the rates above. This distance is never saved or used for customer quotes. Google Routes calculates actual round-trip mileage.</p>
+    <label for="example-miles" class="form-label">Example round-trip distance (miles)</label>
+    <input class="form-control" style="max-width:16rem" id="example-miles" inputmode="decimal" value="10" aria-describedby="example-note" />
+    <div id="travel-example" class="mt-3" style="max-width:44rem">
+        <p id="travel-status" class="bg-body-tertiary rounded p-3 mb-2" role="status"></p>
+        <p id="travel-error" role="alert" hidden></p>
+        <table class="table align-middle" hidden>
+            <caption class="visually-hidden">Example travel charges in US dollars</caption>
+            <thead><tr><th scope="col">Description</th><th scope="col" class="text-end">Amount (USD)</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Round-trip distance</th><td data-value="distance"></td></tr>
+                <tr><th scope="row">Estimated fuel expense <small class="text-body-secondary" data-value="perMile"></small></th><td data-value="fuel"></td></tr>
+                <tr><th scope="row">Flat markup per visit</th><td data-value="flat"></td></tr>
+                <tr><th scope="row">Fuel markup <span data-value="percent"></span></th><td data-value="extra"></td></tr>
+                <tr class="table-active"><th scope="row">Total markup</th><td data-value="markup"></td></tr>
+                <tr id="travel-if-enabled"><th scope="row">Example charge if enabled</th><td data-value="example"></td></tr>
+            </tbody>
+            <tfoot><tr class="fw-bold"><th scope="row">Customer travel charge</th><td data-value="customer" aria-live="polite"></td></tr></tfoot>
+        </table>
+    </div>
+        <details class="mt-2"><summary>Help me set a rate</summary>
+            <p class="mt-2">For example, $3.50 per gallon at 25 MPG costs $0.14 per mile. A 25% markup raises that to $0.175 per mile. With a $5 flat fee, a 10-mile round trip bills $6.75.</p>
+            <p class="mb-0">Total markup combines the flat fee and the percentage of fuel expense. It also needs to cover driving time, vehicle wear and other overhead.</p>
+        </details>
+</section>
+
+@section Scripts {
+    <script src="~/js/travel-pricing.js" asp-append-version="true"></script>
+}

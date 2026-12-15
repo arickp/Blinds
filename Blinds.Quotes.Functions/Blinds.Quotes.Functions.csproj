@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Blinds</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.1.0" />
+    <PackageReference Include="Microsoft.Azure.Functions.Worker.Extensions.ServiceBus" Version="5.24.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Azure.Communication.Email" Version="1.1.0" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Blinds/Constants.cs" Link="Constants.cs" />
+    <Compile Include="../Blinds/Data/BlindsDbContext.cs" Link="Data/BlindsDbContext.cs" />
+    <Compile Include="../Blinds/Models/ApiUsage.cs;../Blinds/Models/Blind.cs;../Blinds/Models/QuotePricing.cs;../Blinds/Models/QuoteDocument.cs;../Blinds/Models/AdminUser.cs;../Blinds/Models/QuoteRequest.cs;../Blinds/Models/Installation.cs;../Blinds/Models/InstallationInput.cs" Link="Models/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Blinds/Resources/UiText*.resx" Link="Resources/%(Filename)%(Extension)" />
+    <None Update="local.settings.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <None Update="host.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

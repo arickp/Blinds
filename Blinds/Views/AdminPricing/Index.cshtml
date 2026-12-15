@@ -1,0 +1,80 @@
+@model Blinds.Controllers.PricingInput
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = T["Pricing"];
+}
+
+<h1>@T["Pricing"]</h1>
+@if (TempData["DeletedMaterial"] is string deleted) {
+    <p class="alert alert-success" role="status">Deleted @deleted.</p>
+}
+<p class="text-body-secondary">Only materials with verified unused history can be deleted. Older entries with incomplete history can be deactivated.</p>
+@if (TempData["PricingSaved"] is true)
+{
+    <p class="alert alert-success" role="status">@T["Material price saved."]</p>
+}
+@if (TempData["MaterialError"] is string message) {
+    <p class="alert alert-danger">@message</p>
+}
+<p>Prices are in USD per square inch. Turning off a material keeps saved selections visible but prevents new quotes using it.</p>
+@foreach (var group in Model.Materials.GroupBy(x => x.Style))
+{
+    <h2 class="h5 mt-4">@group.Key</h2>
+    @foreach (var m in group)
+    {
+        <form asp-action="SaveMaterial" method="post" class="row g-2 align-items-center mb-2">
+            <input type="hidden" name="id" value="@m.Id" />
+            <label for="rate-@m.Id" class="col-sm-3">@m.Name</label>
+            <div class="col-sm-3"><input name="rate" id="rate-@m.Id" value="@m.Rate" required inputmode="decimal" class="form-control" /></div>
+            <label class="col-sm-2"><input type="checkbox" name="active" value="true" checked="@m.Active" class="form-check-input" /> Active</label>
+            <div class="col-sm-4 d-flex align-items-center gap-2">
+                <button class="btn btn-outline-primary">Save</button>
+                @if (m.EverUsed == false)
+                {
+                    <button type="submit" formaction="@Url.Action("DeleteMaterial", "AdminPricing")"
+                            formnovalidate class="btn btn-outline-danger" data-material="@m.Style · @m.Name"
+                            onclick="return confirm('Permanently delete ' + this.dataset.material + '?')">Delete</button>
+                }
+                else
+                {
+                    <small class="text-body-secondary">@(m.EverUsed == true ? "Previously used" : "History unavailable")</small>
+                }
+            </div>
+        </form>
+    }
+}
+<h2 class="h5 mt-4">Add material</h2>
+<form asp-action="SaveMaterial" method="post" class="row g-2 mb-4">
+    <div class="col-sm-3"><select class="form-select" name="style" aria-label="Blind type">
+        @foreach (var style in Material.Styles) { <option>@style</option> }
+    </select></div>
+    <div class="col-sm-3"><input class="form-control" name="name" maxlength="60" placeholder="Material name" aria-label="Material name" required /></div>
+    <div class="col-sm-3"><input class="form-control" name="rate" inputmode="decimal" placeholder="USD per square inch" aria-label="Rate" required /></div>
+    <div class="col-sm-3"><button class="btn btn-outline-primary">Add material</button></div>
+</form>
+<hr />
+<h2 class="h5 mt-4">Motorization and currency fees</h2>
+<form method="post" asp-action="Index" class="col-md-6">
+    <label asp-for="MotorUsd" class="form-label">Motor upgrade per blind (USD)</label>
+    <input asp-for="MotorUsd" class="form-control" inputmode="decimal" />
+    <span asp-validation-for="MotorUsd" class="text-danger"></span>
+    <fieldset class="mt-4">
+        <legend class="fs-5">@T["Currency conversion fee"]</legend>
+        <p>@T["Applied only to quotes in EUR or CAD."]</p>
+        <div class="mb-3">
+            <label asp-for="ConversionFeePercent" class="form-label">@T["Percentage of USD subtotal"]</label>
+            <span class="input-group">
+                <input aria-describedby="ConversionFeePercent-hint" asp-for="ConversionFeePercent" class="form-control" inputmode="decimal" />
+                <span class="input-group-text" aria-hidden="true">%</span>
+            </span>
+            <small id="ConversionFeePercent-hint" class="form-text">Enter 3 for 3% or 0.5 for half a percent.</small>
+            <span asp-validation-for="ConversionFeePercent" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ConversionFeeFlatUsd" class="form-label">@T["Flat fee (USD)"]</label>
+            <input asp-for="ConversionFeeFlatUsd" class="form-control" inputmode="decimal" />
+            <span asp-validation-for="ConversionFeeFlatUsd" class="text-danger"></span>
+        </div>
+    </fieldset>
+    <button type="submit" class="btn btn-primary mt-3">@T["Save price"]</button>
+</form>

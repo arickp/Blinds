@@ -1,0 +1,119 @@
+@model BookingsPage
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Bookings";
+    var zone = TimeZoneInfo.FindSystemTimeZoneById(Model.TimeZoneId);
+}
+<h1>Bookings</h1>
+@if (TempData["BookingMessage"] is string message) { <p role="status" class="alert alert-success">@message</p> }
+@if (TempData["BookingError"] is string error) { <p role="alert" class="alert alert-warning">@error</p> }
+<p class="text-body-secondary">Upcoming installations appear first, followed by history. Times are shown in @Model.TimeZoneId.</p>
+<nav class="nav nav-pills gap-1 mb-3" aria-label="Filter bookings">
+    @foreach (var filter in BookingsPage.Filters)
+    {
+        var selected = Model.Filter == filter;
+        <a asp-action="Bookings" asp-route-status="@filter" class="nav-link @(selected ? "active" : "")"
+           aria-current="@(selected ? "page" : null)">@filter <span class="badge text-bg-light">@Model.Counts[filter]</span></a>
+    }
+</nav>
+<p class="small">Proposed times are estimates. Only payment holds and confirmed bookings reserve an employee’s time. Expired includes released holds and past proposals.</p>
+@if (Model.Rows.Count == 0)
+{
+    <p role="status" class="border rounded p-4">No installations match this filter.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr>
+                <th scope="col">Employee</th>
+                <th scope="col">@T["Busy from"]</th>
+                <th scope="col">@T["Installation"]</th>
+                <th scope="col">@T["Installation address"]</th>
+                <th scope="col">Status</th>
+                <th scope="col">Quote</th>
+                <th scope="col">Actions</th>
+            </tr></thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                var color = row.Status switch {
+                    "Proposed" => "text-bg-info", "Payment pending" => "text-bg-warning",
+                    "Confirmed" => "text-bg-success", _ => "text-bg-secondary"
+                };
+                var local = TimeZoneInfo.ConvertTime(row.Start, zone);
+                <tr>
+                    <td>@row.Employee</td>
+                    <td>@(row.BusyFrom is { } busy ? TimeZoneInfo.ConvertTime(busy, zone).ToString("g") : "—")</td>
+                    <td>@local.ToString("d")<br /><span class="text-nowrap">@local.ToString("t") – @TimeZoneInfo.ConvertTime(row.End, zone).ToString("t")</span></td>
+                    <td>@row.Address</td>
+                    <td>
+                        <span class="badge @color">@row.Status</span>
+                        @if (row.Payment is "Failed" or "Refunded" or "Partially refunded")
+                        {
+                            <small class="d-block">@row.Payment</small>
+                        }
+                    </td>
+                    <td>
+                        @if (row.HasPdf)
+                        {
+                            <a asp-action="BookingPdf" asp-route-id="@row.Id" class="btn btn-sm btn-outline-primary text-nowrap"
+                               target="_blank" rel="noopener" aria-label="View PDF for @row.Employee on @local.ToString("g")">View PDF</a>
+                            <small class="d-block text-body-secondary" title="@row.Id.ToString("N")">@row.Id.ToString("N").Substring(0, 8)</small>
+                        }
+                        else { <span>—</span> }
+                    </td>
+                    <td>
+                        @if (row.Status == "Payment pending")
+                        {
+                            <small class="text-body-secondary">Locked during payment</small>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                                    data-bs-target="#delete-booking" data-url="@Url.Action("DeleteBooking", new { id = row.Id })"
+                                    data-summary="@row.Employee · @local.ToString("g") · @row.Address" data-status="@row.Status">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.Pages > 1)
+    {
+        <nav class="d-flex gap-3" aria-label="Booking pages">
+            @if (Model.PageNumber > 1)
+            {
+                <a asp-action="Bookings" asp-route-status="@Model.Filter" asp-route-pageNumber="@(Model.PageNumber - 1)">Previous</a>
+            }
+            <span>Page @Model.PageNumber of @Model.Pages</span>
+            @if (Model.PageNumber < Model.Pages)
+            {
+                <a asp-action="Bookings" asp-route-status="@Model.Filter" asp-route-pageNumber="@(Model.PageNumber + 1)">Next</a>
+            }
+        </nav>
+    }
+}
+
+<div class="modal fade" id="delete-booking" tabindex="-1" aria-labelledby="delete-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" method="post" asp-antiforgery="true">
+            <input type="hidden" name="status" value="@Model.Filter" />
+            <input type="hidden" name="pageNumber" value="@Model.PageNumber" />
+            <input type="hidden" name="expectedStatus" />
+            <div class="modal-header"><h2 class="modal-title fs-5" id="delete-title">Delete booking?</h2></div>
+            <div class="modal-body">
+                <p class="fw-semibold" id="delete-summary"></p>
+                <p class="mb-0">This removes the booking and releases any reserved time. The original PDF and payment history are retained. <strong>No refund will be issued.</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-danger" disabled>Delete booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/booking-delete.js" asp-append-version="true"></script>
+}

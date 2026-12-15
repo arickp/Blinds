@@ -1,0 +1,33 @@
+@model InstallationSettings
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Business Details";
+}
+
+<h1>Business Details</h1>
+<partial name="_SettingsFeedback" />
+<p class="text-body-secondary">Set the local time for employee schedules and the starting point for round-trip mileage.</p>
+<form asp-action="SaveBusiness" method="post" class="admin-settings mb-4">
+    <label for="zone" class="form-label">Scheduling time zone</label>
+    <select id="zone" name="TimeZoneId" class="form-select mb-3">
+    @foreach (var id in TimeZoneInfo.GetSystemTimeZones().Select(z => TimeZoneInfo.TryConvertWindowsIdToIanaId(z.Id, out var iana) ? iana : z.Id).Append(Model.TimeZoneId).Distinct().Order()) {
+        <option value="@id" selected="@(id == Model.TimeZoneId)">@id</option>
+    }
+    </select>
+    <label for="headquarters" class="form-label">Headquarters address</label>
+    <input id="headquarters" data-address-suggestions name="headquartersAddress" class="form-control mb-3" maxlength="300" value="@Model.HeadquartersAddress" />
+    <button class="btn btn-primary" type="submit">Save business details</button>
+</form>
+<details class="mb-3"><summary>Integration settings</summary>
+@foreach (var key in new[] { "Payments", "Webhook", "Routes" }) {
+    <div>@key — @(ViewData[key] is true ? "Credential configured" : "Missing or invalid credential")</div>
+}
+<form asp-action="CheckIntegrations" method="post" class="my-2">
+    <button class="btn btn-outline-primary">Test integrations</button>
+    <small>Reads Stripe products and tax settings and makes one potentially billable Google Routes request between public Houston landmarks.</small>
+</form></details>
+@if (TempData["Checks"] is string checks) { <p class="alert alert-info" role="status">@checks</p> }
+
+@section Scripts {
+    <partial name="_PlacesScript" />
+}

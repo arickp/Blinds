@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Saved blinds" xml:space="preserve"><value>Persianas guardadas</value></data>
+  <data name="Request a quote" xml:space="preserve"><value>Solicitar un presupuesto</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Privacidad</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Toggle navigation" xml:space="preserve"><value>Mostrar el menú</value></data>
+  <data name="Dark mode" xml:space="preserve"><value>Modo oscuro</value></data>
+  <data name="Plan your blinds, room by room" xml:space="preserve"><value>Planifica tus persianas, habitación por habitación</value></data>
+  <data name="Enter the width and height of each blind in inches. Include multiple rooms in one quote request." xml:space="preserve"><value>Introduce el ancho y el alto de cada persiana en pulgadas. Incluye varias habitaciones en una sola solicitud.</value></data>
+  <data name="View saved blinds" xml:space="preserve"><value>Ver persianas guardadas</value></data>
+  <data name="Add blind" xml:space="preserve"><value>Añadir persiana</value></data>
+  <data name="Edit blind measurements" xml:space="preserve"><value>Editar las medidas de la persiana</value></data>
+  <data name="Width (inches)" xml:space="preserve"><value>Ancho (pulgadas)</value></data>
+  <data name="Height (inches)" xml:space="preserve"><value>Alto (pulgadas)</value></data>
+  <data name="Room" xml:space="preserve"><value>Habitación</value></data>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Edit measurements for {0}" xml:space="preserve"><value>Editar las medidas de {0}</value></data>
+  <data name="Save blind" xml:space="preserve"><value>Guardar persiana</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="No blinds have been added yet." xml:space="preserve"><value>Todavía no se ha añadido ninguna persiana.</value></data>
+  <data name="Request a blind quote" xml:space="preserve"><value>Solicitar un presupuesto para persianas</value></data>
+  <data name="Add one row per blind. Use the same room name for multiple blinds in that room." xml:space="preserve"><value>Añade una fila por persiana. Usa el mismo nombre para las persianas de una misma habitación.</value></data>
+  <data name="Local preview shows the USD material estimate. No message is sent to Azure." xml:space="preserve"><value>La vista previa local estima el coste de los materiales en USD. No se envía ningún mensaje a Azure.</value></data>
+  <data name="Estimated total: {0}" xml:space="preserve"><value>Total estimado: {0}</value></data>
+  <data name="Loaded the first {0} saved blinds. Review which blinds to include before continuing." xml:space="preserve"><value>Se cargaron las primeras {0} persianas guardadas. Revisa cuáles quieres incluir antes de continuar.</value></data>
+  <data name="Blind" xml:space="preserve"><value>Persiana</value></data>
+  <data name="Quote currency" xml:space="preserve"><value>Moneda del presupuesto</value></data>
+  <data name="USD — US dollar" xml:space="preserve"><value>USD — Dólar estadounidense</value></data>
+  <data name="EUR — Euro" xml:space="preserve"><value>EUR — Euro</value></data>
+  <data name="CAD — Canadian dollar" xml:space="preserve"><value>CAD — Dólar canadiense</value></data>
+  <data name="Preview quote" xml:space="preserve"><value>Vista previa del presupuesto</value></data>
+  <data name="Request quote" xml:space="preserve"><value>Solicitar presupuesto</value></data>
+  <data name="Add another blind" xml:space="preserve"><value>Añadir otra persiana</value></data>
+  <data name="Remove last blind" xml:space="preserve"><value>Eliminar la última persiana</value></data>
+  <data name="Quote status" xml:space="preserve"><value>Estado del presupuesto</value></data>
+  <data name="Reference: {0}" xml:space="preserve"><value>Referencia: {0}</value></data>
+  <data name="Download quote PDF" xml:space="preserve"><value>Descargar presupuesto en PDF</value></data>
+  <data name="The PDF is not available yet. Check again in a moment." xml:space="preserve"><value>El PDF aún no está disponible. Vuelve a comprobarlo en un momento.</value></data>
+  <data name="Check again" xml:space="preserve"><value>Comprobar de nuevo</value></data>
+  <data name="Pricing" xml:space="preserve"><value>Precios</value></data>
+  <data name="Material price saved." xml:space="preserve"><value>Precio del material guardado.</value></data>
+  <data name="USD per square inch" xml:space="preserve"><value>USD por pulgada cuadrada</value></data>
+  <data name="Save price" xml:space="preserve"><value>Guardar precio</value></data>
+  <data name="Daylight filtering through wood blinds in a living room" xml:space="preserve"><value>Luz natural filtrándose entre persianas de madera en un salón</value></data>
+  <data name="Your quote request could not be sent. Please try again." xml:space="preserve"><value>No se pudo enviar tu solicitud de presupuesto. Inténtalo de nuevo.</value></data>
+  <data name="Add at least one blind." xml:space="preserve"><value>Añade al menos una persiana.</value></data>
+  <data name="A quote can include up to 50 blinds." xml:space="preserve"><value>Un presupuesto puede incluir hasta 50 persianas.</value></data>
+  <data name="Enter a width with up to two decimal places." xml:space="preserve"><value>Introduce un ancho con un máximo de dos decimales.</value></data>
+  <data name="Enter a height with up to two decimal places." xml:space="preserve"><value>Introduce un alto con un máximo de dos decimales.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>El campo {0} es obligatorio.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>El campo {0} debe estar entre {1} y {2}.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>El campo {0} debe tener un máximo de {1} caracteres.</value></data>
+  <data name="Privacy Policy" xml:space="preserve"><value>Política de privacidad</value></data>
+  <data name="The app stores blind measurements and generated quote PDFs. For EUR or CAD quotes, it requests a reference exchange rate using the currency code." xml:space="preserve"><value>La aplicación guarda las medidas y los presupuestos en PDF. Para los presupuestos en EUR o CAD, solicita un tipo de cambio de referencia mediante el código de moneda.</value></data>
+  <data name="Something went wrong." xml:space="preserve"><value>Algo salió mal.</value></data>
+  <data name="Request ID:" xml:space="preserve"><value>ID de la solicitud:</value></data>
+  <data name="Blinds quote" xml:space="preserve"><value>Presupuesto de persianas</value></data>
+  <data name="Material rate: {0} USD per square inch" xml:space="preserve"><value>Precio del material: {0} USD por pulgada cuadrada</value></data>
+  <data name="Width (in)" xml:space="preserve"><value>Ancho (pulg)</value></data>
+  <data name="Height (in)" xml:space="preserve"><value>Alto (pulg)</value></data>
+  <data name="Total: {0} USD" xml:space="preserve"><value>Total: {0} USD</value></data>
+  <data name="Price in your currency as of {0}: {1} {2}" xml:space="preserve"><value>Precio en tu moneda al {0}: {1} {2}</value></data>
+  <data name="Material estimate only. Tax and installation are excluded." xml:space="preserve"><value>Estimación de materiales. No incluye impuestos ni instalación.</value></data>
+  <data name="Currency conversion fee" xml:space="preserve"><value>Comisión por conversión de moneda</value></data>
+  <data name="Applied only to quotes in EUR or CAD." xml:space="preserve"><value>Solo se aplica a presupuestos en EUR o CAD.</value></data>
+  <data name="Percentage of USD subtotal" xml:space="preserve"><value>Porcentaje del subtotal en USD</value></data>
+  <data name="Flat fee (USD)" xml:space="preserve"><value>Comisión fija (USD)</value></data>
+  <data name="Currency conversion fee: {0} USD" xml:space="preserve"><value>Comisión por conversión de moneda: {0} USD</value></data>
+  <data name="Include installation" xml:space="preserve"><value>Incluir instalación</value></data>
+  <data name="Installation availability" xml:space="preserve"><value>Disponibilidad para la instalación</value></data>
+  <data name="Allow 30 minutes per blind. Times are in America/Chicago. We send the address to Google Maps to estimate travel." xml:space="preserve"><value>Calcula 30 minutos por persiana. Los horarios corresponden a Chicago. Enviamos la dirección a Google Maps para estimar el trayecto.</value></data>
+  <data name="Installation address" xml:space="preserve"><value>Dirección de instalación</value></data>
+  <data name="Date" xml:space="preserve"><value>Fecha</value></data>
+  <data name="Available from" xml:space="preserve"><value>Disponible desde</value></data>
+  <data name="Available until" xml:space="preserve"><value>Disponible hasta</value></data>
+  <data name="Preferred specialist" xml:space="preserve"><value>Especialista preferido</value></data>
+  <data name="First available specialist" xml:space="preserve"><value>Primer especialista disponible</value></data>
+  <data name="Installation" xml:space="preserve"><value>Instalación</value></data>
+  <data name="Installation confirmed." xml:space="preserve"><value>Instalación confirmada.</value></data>
+  <data name="Confirm installation" xml:space="preserve"><value>Confirmar instalación</value></data>
+  <data name="Labor (USD): {0}" xml:space="preserve"><value>Mano de obra (USD): {0}</value></data>
+  <data name="Installation (proposed): {0}" xml:space="preserve"><value>Instalación propuesta: {0}</value></data>
+  <data name="Labor: {0} USD" xml:space="preserve"><value>Mano de obra: {0} USD</value></data>
+  <data name="Estimate excludes tax. Installation is not booked until confirmed." xml:space="preserve"><value>No incluye impuestos. La instalación se reserva al confirmarla.</value></data>
+  <data name="Installation time:" xml:space="preserve"><value>Tiempo de instalación:</value></data>
+  <data name="minutes" xml:space="preserve"><value>minutos</value></data>
+  <data name="View PDF" xml:space="preserve"><value>Ver PDF</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>Descargar PDF</value></data>
+  <data name="Preview links expire after 15 minutes or when the app restarts." xml:space="preserve"><value>Los enlaces caducan después de 15 minutos o al reiniciar la aplicación.</value></data>
+  <data name="Travel to your home: {0} USD" xml:space="preserve"><value>Desplazamiento a su domicilio: {0} USD</value></data>
+  <data name="Suggestions unavailable. Enter the address manually." xml:space="preserve"><value>Sugerencias no disponibles. Introduce la dirección manualmente.</value></data>
+  <data name="Preparing your quote…" xml:space="preserve"><value>Preparando tu presupuesto…</value></data>
+  <data name="This page will update automatically when your PDF is ready." xml:space="preserve"><value>Esta página se actualizará automáticamente cuando el PDF esté listo.</value></data>
+  <data name="Automatic checks have stopped. Check again to see if your quote is ready." xml:space="preserve"><value>La comprobación automática ha terminado. Comprueba de nuevo si tu presupuesto está listo.</value></data>
+</root>

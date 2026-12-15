@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Startseite</value></data>
+  <data name="Saved blinds" xml:space="preserve"><value>Gespeicherte Jalousien</value></data>
+  <data name="Request a quote" xml:space="preserve"><value>Angebot anfragen</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Datenschutz</value></data>
+  <data name="Language" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Toggle navigation" xml:space="preserve"><value>Navigation umschalten</value></data>
+  <data name="Dark mode" xml:space="preserve"><value>Dunkelmodus</value></data>
+  <data name="Plan your blinds, room by room" xml:space="preserve"><value>Planen Sie Ihre Jalousien, Raum für Raum</value></data>
+  <data name="Enter the width and height of each blind in inches. Include multiple rooms in one quote request." xml:space="preserve"><value>Geben Sie Breite und Höhe jeder Jalousie in Zoll ein. Fassen Sie mehrere Räume in einer Anfrage zusammen.</value></data>
+  <data name="View saved blinds" xml:space="preserve"><value>Gespeicherte Jalousien ansehen</value></data>
+  <data name="Add blind" xml:space="preserve"><value>Jalousie hinzufügen</value></data>
+  <data name="Edit blind measurements" xml:space="preserve"><value>Maße der Jalousie bearbeiten</value></data>
+  <data name="Width (inches)" xml:space="preserve"><value>Breite (Zoll)</value></data>
+  <data name="Height (inches)" xml:space="preserve"><value>Höhe (Zoll)</value></data>
+  <data name="Room" xml:space="preserve"><value>Raum</value></data>
+  <data name="Actions" xml:space="preserve"><value>Aktionen</value></data>
+  <data name="Edit" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="Edit measurements for {0}" xml:space="preserve"><value>Maße für {0} bearbeiten</value></data>
+  <data name="Save blind" xml:space="preserve"><value>Jalousie speichern</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Änderungen speichern</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="No blinds have been added yet." xml:space="preserve"><value>Es wurden noch keine Jalousien hinzugefügt.</value></data>
+  <data name="Request a blind quote" xml:space="preserve"><value>Angebot für Jalousien anfragen</value></data>
+  <data name="Add one row per blind. Use the same room name for multiple blinds in that room." xml:space="preserve"><value>Fügen Sie pro Jalousie eine Zeile hinzu. Verwenden Sie bei mehreren Jalousien im selben Raum denselben Raumnamen.</value></data>
+  <data name="Local preview shows the USD material estimate. No message is sent to Azure." xml:space="preserve"><value>Die lokale Vorschau zeigt die Materialschätzung in USD. Es wird keine Nachricht an Azure gesendet.</value></data>
+  <data name="Estimated total: {0}" xml:space="preserve"><value>Geschätzte Summe: {0}</value></data>
+  <data name="Loaded the first {0} saved blinds. Review which blinds to include before continuing." xml:space="preserve"><value>Die ersten {0} gespeicherten Jalousien wurden geladen. Prüfen Sie vor dem Fortfahren die Auswahl.</value></data>
+  <data name="Blind" xml:space="preserve"><value>Jalousie</value></data>
+  <data name="Quote currency" xml:space="preserve"><value>Angebotswährung</value></data>
+  <data name="USD — US dollar" xml:space="preserve"><value>USD — US-Dollar</value></data>
+  <data name="EUR — Euro" xml:space="preserve"><value>EUR — Euro</value></data>
+  <data name="CAD — Canadian dollar" xml:space="preserve"><value>CAD — Kanadischer Dollar</value></data>
+  <data name="Preview quote" xml:space="preserve"><value>Angebotsvorschau</value></data>
+  <data name="Request quote" xml:space="preserve"><value>Angebot anfragen</value></data>
+  <data name="Add another blind" xml:space="preserve"><value>Weitere Jalousie hinzufügen</value></data>
+  <data name="Remove last blind" xml:space="preserve"><value>Letzte Jalousie entfernen</value></data>
+  <data name="Quote status" xml:space="preserve"><value>Angebotsstatus</value></data>
+  <data name="Reference: {0}" xml:space="preserve"><value>Referenz: {0}</value></data>
+  <data name="Download quote PDF" xml:space="preserve"><value>Angebot als PDF herunterladen</value></data>
+  <data name="The PDF is not available yet. Check again in a moment." xml:space="preserve"><value>Das PDF ist noch nicht verfügbar. Prüfen Sie es gleich erneut.</value></data>
+  <data name="Check again" xml:space="preserve"><value>Erneut prüfen</value></data>
+  <data name="Pricing" xml:space="preserve"><value>Preise</value></data>
+  <data name="Material price saved." xml:space="preserve"><value>Materialpreis gespeichert.</value></data>
+  <data name="USD per square inch" xml:space="preserve"><value>USD pro Quadratzoll</value></data>
+  <data name="Save price" xml:space="preserve"><value>Preis speichern</value></data>
+  <data name="Daylight filtering through wood blinds in a living room" xml:space="preserve"><value>Tageslicht durch Holzjalousien in einem Wohnzimmer</value></data>
+  <data name="Your quote request could not be sent. Please try again." xml:space="preserve"><value>Ihre Angebotsanfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.</value></data>
+  <data name="Add at least one blind." xml:space="preserve"><value>Fügen Sie mindestens eine Jalousie hinzu.</value></data>
+  <data name="A quote can include up to 50 blinds." xml:space="preserve"><value>Ein Angebot kann bis zu 50 Jalousien enthalten.</value></data>
+  <data name="Enter a width with up to two decimal places." xml:space="preserve"><value>Geben Sie eine Breite mit bis zu zwei Nachkommastellen ein.</value></data>
+  <data name="Enter a height with up to two decimal places." xml:space="preserve"><value>Geben Sie eine Höhe mit bis zu zwei Nachkommastellen ein.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>Das Feld {0} ist erforderlich.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>Der Wert für {0} muss zwischen {1} und {2} liegen.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>Das Feld {0} darf höchstens {1} Zeichen enthalten.</value></data>
+  <data name="Privacy Policy" xml:space="preserve"><value>Datenschutzerklärung</value></data>
+  <data name="The app stores blind measurements and generated quote PDFs. For EUR or CAD quotes, it requests a reference exchange rate using the currency code." xml:space="preserve"><value>Die App speichert Jalousiemaße und Angebots-PDFs. Für Angebote in EUR oder CAD fragt sie mit dem Währungscode einen Referenzkurs ab.</value></data>
+  <data name="Something went wrong." xml:space="preserve"><value>Ein Fehler ist aufgetreten.</value></data>
+  <data name="Request ID:" xml:space="preserve"><value>Anfrage-ID:</value></data>
+  <data name="Blinds quote" xml:space="preserve"><value>Angebot für Jalousien</value></data>
+  <data name="Material rate: {0} USD per square inch" xml:space="preserve"><value>Materialpreis: {0} USD pro Quadratzoll</value></data>
+  <data name="Width (in)" xml:space="preserve"><value>Breite (Zoll)</value></data>
+  <data name="Height (in)" xml:space="preserve"><value>Höhe (Zoll)</value></data>
+  <data name="Total: {0} USD" xml:space="preserve"><value>Gesamtsumme: {0} USD</value></data>
+  <data name="Price in your currency as of {0}: {1} {2}" xml:space="preserve"><value>Preis in Ihrer Währung am {0}: {1} {2}</value></data>
+  <data name="Material estimate only. Tax and installation are excluded." xml:space="preserve"><value>Nur Materialkosten. Steuern und Montage sind nicht enthalten.</value></data>
+  <data name="Currency conversion fee" xml:space="preserve"><value>Währungsumrechnungsgebühr</value></data>
+  <data name="Applied only to quotes in EUR or CAD." xml:space="preserve"><value>Gilt nur für Angebote in EUR oder CAD.</value></data>
+  <data name="Percentage of USD subtotal" xml:space="preserve"><value>Prozentsatz der Zwischensumme in USD</value></data>
+  <data name="Flat fee (USD)" xml:space="preserve"><value>Pauschalgebühr (USD)</value></data>
+  <data name="Currency conversion fee: {0} USD" xml:space="preserve"><value>Währungsumrechnungsgebühr: {0} USD</value></data>
+  <data name="Include installation" xml:space="preserve"><value>Montage einschließen</value></data>
+  <data name="Installation availability" xml:space="preserve"><value>Verfügbarkeit für die Montage</value></data>
+  <data name="Allow 30 minutes per blind. Times are in America/Chicago. We send the address to Google Maps to estimate travel." xml:space="preserve"><value>Planen Sie pro Jalousie 30 Minuten ein. Alle Zeiten gelten für Chicago. Die Adresse wird zur Fahrzeitberechnung an Google Maps gesendet.</value></data>
+  <data name="Installation address" xml:space="preserve"><value>Montageadresse</value></data>
+  <data name="Date" xml:space="preserve"><value>Datum</value></data>
+  <data name="Available from" xml:space="preserve"><value>Verfügbar ab</value></data>
+  <data name="Available until" xml:space="preserve"><value>Verfügbar bis</value></data>
+  <data name="Preferred specialist" xml:space="preserve"><value>Bevorzugte Fachkraft</value></data>
+  <data name="First available specialist" xml:space="preserve"><value>Erste verfügbare Fachkraft</value></data>
+  <data name="Installation" xml:space="preserve"><value>Montage</value></data>
+  <data name="Installation confirmed." xml:space="preserve"><value>Montage bestätigt.</value></data>
+  <data name="Confirm installation" xml:space="preserve"><value>Montage bestätigen</value></data>
+  <data name="Labor (USD): {0}" xml:space="preserve"><value>Arbeitskosten (USD): {0}</value></data>
+  <data name="Installation (proposed): {0}" xml:space="preserve"><value>Vorgeschlagene Montage: {0}</value></data>
+  <data name="Labor: {0} USD" xml:space="preserve"><value>Arbeitskosten: {0} USD</value></data>
+  <data name="Estimate excludes tax. Installation is not booked until confirmed." xml:space="preserve"><value>Ohne Steuern. Die Montage wird erst durch Bestätigung gebucht.</value></data>
+  <data name="Installation time:" xml:space="preserve"><value>Montagedauer:</value></data>
+  <data name="minutes" xml:space="preserve"><value>Minuten</value></data>
+  <data name="View PDF" xml:space="preserve"><value>PDF ansehen</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>PDF herunterladen</value></data>
+  <data name="Preview links expire after 15 minutes or when the app restarts." xml:space="preserve"><value>Die Links laufen nach 15 Minuten oder beim Neustart der Anwendung ab.</value></data>
+  <data name="Travel to your home: {0} USD" xml:space="preserve"><value>Anfahrt zu Ihnen: {0} USD</value></data>
+  <data name="Suggestions unavailable. Enter the address manually." xml:space="preserve"><value>Keine Vorschläge verfügbar. Geben Sie die Adresse manuell ein.</value></data>
+  <data name="Preparing your quote…" xml:space="preserve"><value>Ihr Angebot wird erstellt…</value></data>
+  <data name="This page will update automatically when your PDF is ready." xml:space="preserve"><value>Diese Seite wird automatisch aktualisiert, sobald Ihr PDF fertig ist.</value></data>
+  <data name="Automatic checks have stopped. Check again to see if your quote is ready." xml:space="preserve"><value>Die automatische Prüfung wurde beendet. Prüfen Sie erneut, ob Ihr Angebot fertig ist.</value></data>
+</root>

@@ -1,0 +1,98 @@
+@model Blinds.Controllers.InstallationAdminPage
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Employees";
+}
+
+<h1>Employees</h1>
+<partial name="_SettingsFeedback" />
+<p>Working hours, breaks, and vacation dates are in @Model.Settings.TimeZoneId.</p>
+<h2 class="h4 mt-4">Breaks and labor pricing</h2>
+<form asp-action="SaveLabor" method="post" class="admin-settings mb-4">
+    <div class="d-grid gap-3">
+        <div>
+            <label for="between" class="form-label">Break between customers (minutes)</label>
+            <input id="between" name="breakMinutesBetweenCustomers" type="number" min="0" max="240" required class="form-control" value="@Model.Settings.BreakMinutesBetweenCustomers" />
+        </div>
+        <div>
+            <label for="flat" class="form-label">Flat labor markup (USD)</label>
+            <input id="flat" name="laborMarkupFlatUsd" inputmode="decimal" required class="form-control" value="@Model.Settings.LaborMarkupFlatUsd" />
+        </div>
+        <div>
+            <label for="percent" class="form-label">Labor markup (%)</label>
+            <span class="input-group">
+                <input aria-describedby="laborMarkupPercent-hint" id="percent" name="laborMarkupPercent" inputmode="decimal" required class="form-control" value="@Model.Settings.LaborMarkupPercent.ToString("0.####")" />
+                <span class="input-group-text" aria-hidden="true">%</span>
+            </span>
+            <small id="laborMarkupPercent-hint" class="form-text">Enter 20 for 20% or 0.5 for half a percent.</small>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Save labor settings</button>
+</form>
+<hr />
+<h2 class="h4 mt-4">Employee schedules</h2>
+<form asp-action="Specialist" method="post" class="admin-settings d-grid gap-2 mb-4">
+    <div><label class="form-label" for="new-name">Name</label><input id="new-name" name="name" required maxlength="100" class="form-control" /></div>
+    <div><label class="form-label" for="new-rate">Hourly rate (USD)</label><input id="new-rate" name="hourlyRate" required inputmode="decimal" class="form-control" /></div>
+    <div class="col-sm-auto"><button class="btn btn-primary" type="submit">Add employee</button></div>
+</form>
+
+@{ var openEmployee = TempData["OpenEmployee"] as int?; }
+@foreach (var specialist in Model.Specialists)
+{
+    <details class="border rounded p-3 mb-3" open="@(openEmployee == specialist.Id)">
+        <summary class="fw-semibold">@specialist.Name</summary>
+        <form asp-action="Specialist" method="post" class="admin-settings d-grid gap-2 my-2">
+            <input type="hidden" name="specialistId" value="@specialist.Id" />
+            <div><label class="form-label w-100">Name<input name="name" value="@specialist.Name" required maxlength="100" class="form-control" /></label></div>
+            <div><label class="form-label w-100">Hourly rate (USD)<input name="hourlyRate" value="@specialist.HourlyRateUsd" required inputmode="decimal" class="form-control" /></label></div>
+            <div class="col-sm-auto"><button class="btn btn-outline-primary mb-2" type="submit">Save employee</button></div>
+        </form>
+
+        <h3 class="h6 mt-3">Weekly hours, breaks, and vacation</h3>
+        <ul class="list-unstyled">
+            @foreach (var entry in specialist.Shifts.Select(x => ("shift", x.Id, $"{x.Day}: {x.Start:t}–{x.End:t}"))
+                .Concat(specialist.Breaks.Select(x => ("break", x.Id, $"Break ({x.Day?.ToString() ?? "daily"}): {x.Start:t}–{x.End:t}")))
+                .Concat(specialist.Vacations.Select(x => ("vacation", x.Id, $"Vacation: {x.FirstDay:d}–{x.LastDay:d}"))))
+            {
+                <li class="d-flex align-items-center gap-2 mb-1">
+                    <span>@entry.Item3</span>
+                    <form asp-action="Remove" asp-route-specialistId="@specialist.Id" method="post">
+                        <input type="hidden" name="kind" value="@entry.Item1" />
+                        <input type="hidden" name="entryId" value="@entry.Id" />
+                        <button class="btn btn-sm btn-outline-secondary" type="submit">Remove</button>
+                    </form>
+                </li>
+            }
+        </ul>
+
+        <form asp-action="Hours" asp-route-specialistId="@specialist.Id" method="post" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+            <fieldset class="w-100 mb-2" data-weekdays>
+                <legend class="fs-6 mb-2">Days</legend>
+                <div class="d-flex flex-wrap gap-3">
+                    <label class="fw-semibold" hidden><input class="form-check-input me-1" type="checkbox" data-all /> Select all</label>
+                    @foreach (var day in Enum.GetValues<DayOfWeek>())
+                    {
+                        <label><input type="checkbox" name="days" value="@day" class="form-check-input me-1" /> @day</label>
+                    }
+                </div>
+            </fieldset>
+            <label class="form-label mb-0">Type
+                <select class="form-select" name="dailyBreak"><option value="false">Work hours</option><option value="true">Break</option></select>
+            </label>
+            <label class="form-label mb-0">Start<input type="time" name="start" required class="form-control" /></label>
+            <label class="form-label mb-0">End<input type="time" name="end" required class="form-control" /></label>
+            <button class="btn btn-outline-primary" type="submit">Add time block</button>
+        </form>
+
+        <form asp-action="Vacation" asp-route-specialistId="@specialist.Id" method="post" class="d-flex flex-wrap gap-2 align-items-end">
+            <label class="form-label mb-0">First vacation day<input type="date" name="firstDay" required class="form-control" /></label>
+            <label class="form-label mb-0">Last vacation day<input type="date" name="lastDay" required class="form-control" /></label>
+            <button class="btn btn-outline-primary" type="submit">Add vacation</button>
+        </form>
+    </details>
+}
+
+@section Scripts {
+    <script src="~/js/employee-days.js" asp-append-version="true"></script>
+}

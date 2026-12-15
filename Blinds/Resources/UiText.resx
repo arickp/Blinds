@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="USD" xml:space="preserve"><value>USD</value></data>
+  <data name="View PDF" xml:space="preserve"><value>View PDF</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="Preview links expire after 15 minutes or when the app restarts." xml:space="preserve"><value>Preview links expire after 15 minutes or when the app restarts.</value></data>
+  <data name="Travel to your home: {0} USD" xml:space="preserve"><value>Travel to your home: {0} USD</value></data>
+  <data name="Suggestions unavailable. Enter the address manually." xml:space="preserve"><value>Suggestions unavailable. Enter the address manually.</value></data>
+  <data name="Preparing your quote…" xml:space="preserve"><value>Preparing your quote…</value></data>
+  <data name="This page will update automatically when your PDF is ready." xml:space="preserve"><value>This page will update automatically when your PDF is ready.</value></data>
+  <data name="Automatic checks have stopped. Check again to see if your quote is ready." xml:space="preserve"><value>Automatic checks have stopped. Check again to see if your quote is ready.</value></data>
+</root>

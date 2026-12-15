@@ -1,0 +1,128 @@
+@model QuoteInput
+@{
+    ViewData["Title"] = T["Request a blind quote"];
+}
+
+<h1>@T["Request a blind quote"]</h1>
+<p>@T["Add one row per blind. Use the same room name for multiple blinds in that room."]</p>
+
+@if (ViewData["UseLocalPreview"] is true)
+{
+    <p>@T["Local preview shows the USD material estimate. No message is sent to Azure."]</p>
+}
+
+@if (ViewData["PreviewTotal"] is decimal total && ViewData["PreviewId"] is Guid previewId)
+{
+    <section class="alert alert-success col-lg-8" id="preview-result">
+        <div class="d-flex gap-3 align-items-center justify-content-between flex-wrap">
+            <strong role="status">@T["Estimated total: {0}", total.ToString("C", System.Globalization.CultureInfo.GetCultureInfo("en-US"))]</strong>
+            <div class="d-flex gap-2">
+                <a asp-action="PreviewPdf" asp-route-id="@previewId" target="_blank" rel="noopener" class="btn btn-primary">@T["View PDF"]</a>
+                <a asp-action="PreviewPdf" asp-route-id="@previewId" asp-route-download="true" class="btn btn-outline-primary">@T["Download PDF"]</a>
+            </div>
+        </div>
+        <small class="d-block mt-2">@T["Preview links expire after 15 minutes or when the app restarts."]</small>
+    </section>
+}
+
+@if (ViewData["SavedBlindsLimitReached"] is true)
+{
+    <p class="alert alert-warning" role="status">@T["Loaded the first {0} saved blinds. Review which blinds to include before continuing.", QuoteInput.MaxBlinds]</p>
+}
+
+<form asp-action="Index" method="post" id="quote-form" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div id="quote-blinds" data-max-blinds="@QuoteInput.MaxBlinds" data-blind-label="@T["Blind"]">
+        @for (var i = 0; i < Model.Blinds.Count; i++)
+        {
+            <fieldset class="border rounded p-3 mb-3">
+                <legend class="fs-5">@T["Blind"] @(i + 1)</legend>
+                <div class="mb-3">
+                    <label asp-for="Blinds[i].Room" class="form-label">@T["Room"]</label>
+                    <input asp-for="Blinds[i].Room" class="form-control" />
+                    <span asp-validation-for="Blinds[i].Room" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label asp-for="Blinds[i].Width" class="form-label">@T["Width (inches)"]</label>
+                        <input asp-for="Blinds[i].Width" inputmode="decimal" class="form-control" />
+                        <span asp-validation-for="Blinds[i].Width" class="text-danger"></span>
+                    </div>
+                    <div class="col-sm-6">
+                        <label asp-for="Blinds[i].Height" class="form-label">@T["Height (inches)"]</label>
+                        <input asp-for="Blinds[i].Height" inputmode="decimal" class="form-control" />
+                        <span asp-validation-for="Blinds[i].Height" class="text-danger"></span>
+                    </div>
+                </div>
+                <partial name="_BlindOptions" for="Blinds[i]" />
+            </fieldset>
+        }
+    </div>
+    @if (ViewData["UseLocalPreview"] is not true)
+    {
+        <div class="mb-3">
+            <label asp-for="Currency" class="form-label">@T["Quote currency"]</label>
+            <select asp-for="Currency" class="form-select">
+                <option value="USD">@T["USD — US dollar"]</option>
+                <option value="EUR">@T["EUR — Euro"]</option>
+                <option value="CAD">@T["CAD — Canadian dollar"]</option>
+            </select>
+            <span asp-validation-for="Currency" class="text-danger"></span>
+        </div>
+    }
+    @if (ViewData["InstallationEnabled"] is true)
+    {
+        <div class="form-check mb-2">
+            <input asp-for="IncludeInstallation" class="form-check-input" />
+            <label asp-for="IncludeInstallation" class="form-check-label">@T["Include installation"]</label>
+        </div>
+        <fieldset id="installation-fields" class="border rounded p-3 mb-3"
+                  hidden="@(!Model.IncludeInstallation)" disabled="@(!Model.IncludeInstallation)">
+            <legend class="fs-5">@T["Installation availability"]</legend>
+            @if (ViewData["TravelEnabled"] is true)
+            {
+                <p>Travel is quoted separately using round-trip mileage from our headquarters to your home and back.</p>
+            }
+            <p>@T["Allow 30 minutes per blind. Times are in {0}. We send the address to Google Maps to estimate travel.", ViewData["Zone"]!]</p>
+            <p>@T["Installation time:"] <output id="installation-minutes" data-minutes-per-blind="@Blinds.Constants.InstallationMinutesPerBlind">@(Model.Blinds.Count * Blinds.Constants.InstallationMinutesPerBlind)</output> @T["minutes"]</p>
+            <label asp-for="Installation.Address" class="form-label">@T["Installation address"]</label>
+            <input asp-for="Installation.Address" data-address-suggestions class="form-control" autocomplete="street-address" />
+            <span asp-validation-for="Installation.Address" class="text-danger"></span>
+            <div class="row g-3 my-2">
+                <div class="col-sm">
+                    <label asp-for="Installation.Date" class="form-label">@T["Date"]</label>
+                    <input asp-for="Installation.Date" type="date" class="form-control" />
+                    <span asp-validation-for="Installation.Date" class="text-danger"></span>
+                </div>
+                <div class="col-sm">
+                    <label asp-for="Installation.Start" class="form-label">@T["Available from"]</label>
+                    <input asp-for="Installation.Start" type="time" class="form-control" />
+                    <span asp-validation-for="Installation.Start" class="text-danger"></span>
+                </div>
+                <div class="col-sm">
+                    <label asp-for="Installation.End" class="form-label">@T["Available until"]</label>
+                    <input asp-for="Installation.End" type="time" class="form-control" />
+                    <span asp-validation-for="Installation.End" class="text-danger"></span>
+                </div>
+            </div>
+            <label asp-for="Installation.SpecialistId" class="form-label">@T["Preferred specialist"]</label>
+            <select asp-for="Installation.SpecialistId"
+                    asp-items="@(ViewData["Specialists"] as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)"
+                    class="form-select">
+                <option value="">@T["First available specialist"]</option>
+            </select>
+        </fieldset>
+    }
+
+    <div class="d-flex gap-2 flex-wrap">
+        <button type="submit" class="btn btn-primary">@(ViewData["UseLocalPreview"] is true ? T["Preview quote"] : T["Request quote"])</button>
+        <button type="button" id="add-quote-blind" class="btn btn-outline-primary">@T["Add another blind"]</button>
+        <button type="button" id="remove-quote-blind" class="btn btn-outline-secondary">@T["Remove last blind"]</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_PlacesScript" />
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/quotes.js" asp-append-version="true"></script>
+}

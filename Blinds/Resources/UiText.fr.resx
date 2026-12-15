@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Home" xml:space="preserve"><value>Accueil</value></data>
+  <data name="Saved blinds" xml:space="preserve"><value>Stores enregistrés</value></data>
+  <data name="Request a quote" xml:space="preserve"><value>Demander un devis</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Confidentialité</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Toggle navigation" xml:space="preserve"><value>Afficher le menu</value></data>
+  <data name="Dark mode" xml:space="preserve"><value>Mode sombre</value></data>
+  <data name="Plan your blinds, room by room" xml:space="preserve"><value>Planifiez vos stores, pièce par pièce</value></data>
+  <data name="Enter the width and height of each blind in inches. Include multiple rooms in one quote request." xml:space="preserve"><value>Saisissez la largeur et la hauteur de chaque store en pouces. Incluez plusieurs pièces dans un seul devis.</value></data>
+  <data name="View saved blinds" xml:space="preserve"><value>Voir les stores enregistrés</value></data>
+  <data name="Add blind" xml:space="preserve"><value>Ajouter un store</value></data>
+  <data name="Edit blind measurements" xml:space="preserve"><value>Modifier les dimensions du store</value></data>
+  <data name="Width (inches)" xml:space="preserve"><value>Largeur (pouces)</value></data>
+  <data name="Height (inches)" xml:space="preserve"><value>Hauteur (pouces)</value></data>
+  <data name="Room" xml:space="preserve"><value>Pièce</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Edit" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Edit measurements for {0}" xml:space="preserve"><value>Modifier les dimensions pour {0}</value></data>
+  <data name="Save blind" xml:space="preserve"><value>Enregistrer le store</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Enregistrer les modifications</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annuler</value></data>
+  <data name="No blinds have been added yet." xml:space="preserve"><value>Aucun store n’a encore été ajouté.</value></data>
+  <data name="Request a blind quote" xml:space="preserve"><value>Demander un devis pour vos stores</value></data>
+  <data name="Add one row per blind. Use the same room name for multiple blinds in that room." xml:space="preserve"><value>Ajoutez une ligne par store. Réutilisez le nom de la pièce si elle comporte plusieurs stores.</value></data>
+  <data name="Local preview shows the USD material estimate. No message is sent to Azure." xml:space="preserve"><value>L’aperçu local estime le coût des matériaux en USD. Aucun message n’est envoyé à Azure.</value></data>
+  <data name="Estimated total: {0}" xml:space="preserve"><value>Total estimé : {0}</value></data>
+  <data name="Loaded the first {0} saved blinds. Review which blinds to include before continuing." xml:space="preserve"><value>Les {0} premiers stores enregistrés ont été chargés. Vérifiez les stores à inclure avant de continuer.</value></data>
+  <data name="Blind" xml:space="preserve"><value>Store</value></data>
+  <data name="Quote currency" xml:space="preserve"><value>Devise du devis</value></data>
+  <data name="USD — US dollar" xml:space="preserve"><value>USD — Dollar américain</value></data>
+  <data name="EUR — Euro" xml:space="preserve"><value>EUR — Euro</value></data>
+  <data name="CAD — Canadian dollar" xml:space="preserve"><value>CAD — Dollar canadien</value></data>
+  <data name="Preview quote" xml:space="preserve"><value>Aperçu du devis</value></data>
+  <data name="Request quote" xml:space="preserve"><value>Demander le devis</value></data>
+  <data name="Add another blind" xml:space="preserve"><value>Ajouter un autre store</value></data>
+  <data name="Remove last blind" xml:space="preserve"><value>Supprimer le dernier store</value></data>
+  <data name="Quote status" xml:space="preserve"><value>État du devis</value></data>
+  <data name="Reference: {0}" xml:space="preserve"><value>Référence : {0}</value></data>
+  <data name="Download quote PDF" xml:space="preserve"><value>Télécharger le devis en PDF</value></data>
+  <data name="The PDF is not available yet. Check again in a moment." xml:space="preserve"><value>Le PDF n’est pas encore disponible. Réessayez dans un instant.</value></data>
+  <data name="Check again" xml:space="preserve"><value>Vérifier à nouveau</value></data>
+  <data name="Pricing" xml:space="preserve"><value>Tarifs</value></data>
+  <data name="Material price saved." xml:space="preserve"><value>Prix des matériaux enregistré.</value></data>
+  <data name="USD per square inch" xml:space="preserve"><value>USD par pouce carré</value></data>
+  <data name="Save price" xml:space="preserve"><value>Enregistrer le prix</value></data>
+  <data name="Daylight filtering through wood blinds in a living room" xml:space="preserve"><value>Lumière du jour filtrant à travers des stores en bois dans un salon</value></data>
+  <data name="Your quote request could not be sent. Please try again." xml:space="preserve"><value>Votre demande de devis n’a pas pu être envoyée. Veuillez réessayer.</value></data>
+  <data name="Add at least one blind." xml:space="preserve"><value>Ajoutez au moins un store.</value></data>
+  <data name="A quote can include up to 50 blinds." xml:space="preserve"><value>Un devis peut inclure jusqu’à 50 stores.</value></data>
+  <data name="Enter a width with up to two decimal places." xml:space="preserve"><value>Saisissez une largeur avec au plus deux décimales.</value></data>
+  <data name="Enter a height with up to two decimal places." xml:space="preserve"><value>Saisissez une hauteur avec au plus deux décimales.</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>Le champ {0} est obligatoire.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>Le champ {0} doit être compris entre {1} et {2}.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>Le champ {0} doit contenir au maximum {1} caractères.</value></data>
+  <data name="Privacy Policy" xml:space="preserve"><value>Politique de confidentialité</value></data>
+  <data name="The app stores blind measurements and generated quote PDFs. For EUR or CAD quotes, it requests a reference exchange rate using the currency code." xml:space="preserve"><value>L’application enregistre les dimensions des stores et les devis PDF. Pour les devis en EUR ou CAD, elle utilise le code de la devise pour demander un taux de référence.</value></data>
+  <data name="Something went wrong." xml:space="preserve"><value>Une erreur s’est produite.</value></data>
+  <data name="Request ID:" xml:space="preserve"><value>Identifiant de la demande :</value></data>
+  <data name="Blinds quote" xml:space="preserve"><value>Devis pour les stores</value></data>
+  <data name="Material rate: {0} USD per square inch" xml:space="preserve"><value>Prix des matériaux : {0} USD par pouce carré</value></data>
+  <data name="Width (in)" xml:space="preserve"><value>Largeur (po)</value></data>
+  <data name="Height (in)" xml:space="preserve"><value>Hauteur (po)</value></data>
+  <data name="Total: {0} USD" xml:space="preserve"><value>Total : {0} USD</value></data>
+  <data name="Price in your currency as of {0}: {1} {2}" xml:space="preserve"><value>Prix dans votre devise au {0} : {1} {2}</value></data>
+  <data name="Material estimate only. Tax and installation are excluded." xml:space="preserve"><value>Estimation des matériaux uniquement. Taxes et pose non comprises.</value></data>
+  <data name="Currency conversion fee" xml:space="preserve"><value>Frais de conversion de devise</value></data>
+  <data name="Applied only to quotes in EUR or CAD." xml:space="preserve"><value>Ces frais s’appliquent uniquement aux devis en EUR ou CAD.</value></data>
+  <data name="Percentage of USD subtotal" xml:space="preserve"><value>Pourcentage du sous-total en USD</value></data>
+  <data name="Flat fee (USD)" xml:space="preserve"><value>Frais fixes (USD)</value></data>
+  <data name="Currency conversion fee: {0} USD" xml:space="preserve"><value>Frais de conversion de devise : {0} USD</value></data>
+  <data name="Include installation" xml:space="preserve"><value>Inclure la pose</value></data>
+  <data name="Installation availability" xml:space="preserve"><value>Disponibilités pour la pose</value></data>
+  <data name="Allow 30 minutes per blind. Times are in America/Chicago. We send the address to Google Maps to estimate travel." xml:space="preserve"><value>Prévoyez 30 minutes par store. Les heures sont en heure de Chicago. L’adresse est transmise à Google Maps pour estimer le trajet.</value></data>
+  <data name="Installation address" xml:space="preserve"><value>Adresse de pose</value></data>
+  <data name="Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Available from" xml:space="preserve"><value>Disponible à partir de</value></data>
+  <data name="Available until" xml:space="preserve"><value>Disponible jusqu’à</value></data>
+  <data name="Preferred specialist" xml:space="preserve"><value>Installateur préféré</value></data>
+  <data name="First available specialist" xml:space="preserve"><value>Premier installateur disponible</value></data>
+  <data name="Installation" xml:space="preserve"><value>Pose</value></data>
+  <data name="Installation confirmed." xml:space="preserve"><value>Pose confirmée.</value></data>
+  <data name="Confirm installation" xml:space="preserve"><value>Confirmer la pose</value></data>
+  <data name="Labor (USD): {0}" xml:space="preserve"><value>Main-d’œuvre (USD) : {0}</value></data>
+  <data name="Installation (proposed): {0}" xml:space="preserve"><value>Pose proposée : {0}</value></data>
+  <data name="Labor: {0} USD" xml:space="preserve"><value>Main-d’œuvre : {0} USD</value></data>
+  <data name="Estimate excludes tax. Installation is not booked until confirmed." xml:space="preserve"><value>Hors taxes. La pose doit être confirmée pour être réservée.</value></data>
+  <data name="Installation time:" xml:space="preserve"><value>Temps de pose :</value></data>
+  <data name="minutes" xml:space="preserve"><value>minutes</value></data>
+  <data name="View PDF" xml:space="preserve"><value>Voir le PDF</value></data>
+  <data name="Download PDF" xml:space="preserve"><value>Télécharger le PDF</value></data>
+  <data name="Preview links expire after 15 minutes or when the app restarts." xml:space="preserve"><value>Les liens expirent après 15 minutes ou au redémarrage de l’application.</value></data>
+  <data name="Travel to your home: {0} USD" xml:space="preserve"><value>Déplacement à domicile : {0} USD</value></data>
+  <data name="Suggestions unavailable. Enter the address manually." xml:space="preserve"><value>Suggestions indisponibles. Saisissez l’adresse manuellement.</value></data>
+  <data name="Preparing your quote…" xml:space="preserve"><value>Préparation de votre devis…</value></data>
+  <data name="This page will update automatically when your PDF is ready." xml:space="preserve"><value>Cette page sera actualisée automatiquement dès que votre PDF sera prêt.</value></data>
+  <data name="Automatic checks have stopped. Check again to see if your quote is ready." xml:space="preserve"><value>La vérification automatique est terminée. Vérifiez à nouveau si votre devis est prêt.</value></data>
+</root>

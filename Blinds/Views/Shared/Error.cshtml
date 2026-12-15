@@ -1,0 +1,10 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = T["Something went wrong."];
+}
+
+<h1>@ViewData["Title"]</h1>
+@if (Model.ShowRequestId)
+{
+    <p><strong>@T["Request ID:"]</strong> <code>@Model.RequestId</code></p>
+}

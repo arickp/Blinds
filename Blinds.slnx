@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Blinds/Blinds.csproj" />
+  <Project Path="Blinds.Quotes.Functions/Blinds.Quotes.Functions.csproj" />
+  <Project Path="Blinds.Tests/Blinds.Tests.csproj" />
+</Solution>

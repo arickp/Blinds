@@ -1,0 +1,15 @@
+@model BlindMeasurementsInput
+@{
+    ViewData["Title"] = T["Edit blind measurements"];
+}
+
+<h1>@T["Edit blind measurements"]</h1>
+<form asp-action="Edit" asp-route-id="@(Context.Request.RouteValues["id"])" method="post" class="col-md-6">
+    <partial name="_MeasurementFields" model="Model" />
+    <button type="submit" class="btn btn-primary">@T["Save changes"]</button>
+    <a asp-action="Index" class="btn btn-link">@T["Cancel"]</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

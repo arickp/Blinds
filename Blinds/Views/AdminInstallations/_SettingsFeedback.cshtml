@@ -1,0 +1,9 @@
+@if (TempData["InstallationError"] is string error)
+{
+    <p class="alert alert-danger" role="alert">@error</p>
+}
+
+@if (TempData["SectionSaved"] is string saved)
+{
+    <p class="alert alert-success" role="status">@saved</p>
+}
