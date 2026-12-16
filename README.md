@@ -82,3 +82,11 @@ The web app and Functions worker both read `Email__Connection` and `Email__Sende
 For local development with local admin enabled and email delivery unconfigured, the code appears in the web server console on loopback. Keep the worker's email settings unset to avoid sending mail during local tests.
 
 Set `QuoteQueueName` and `PaymentQueue` on both processes. Local development uses `quote-requests` and `blinds-payments`. Azure uses `quote-requests-azure` and `blinds-payments-azure`. Apply EF migrations through `QuoteNotification` before starting either process. Assign legacy records only after confirming their owner.
+
+## Demo Mode
+
+Open [Admin](https://blinds-avh6fbaafeabhdfu.westus3-01.azurewebsites.net/admin/business) to explore the admin tabs. The web setting `DemoMode` defaults to false and is enabled in Development and on the portfolio App Service. Set it to false to restore staff-only access and remove the red footer label.
+
+Demo Mode bypasses admin identity checks for every visitor. Edits and deletions persist in the configured database and affect all visitors. Booking addresses and linked PDFs are public. Use only fictional data and a dedicated demo database. Customer pages still require sign-in. Disable Demo Mode before using real customer records.
+
+When installation is available, new quotes include it by default. The service area uses the configured headquarters address. Only use a public business address because the quote form displays it. Checkout accepts Stripe test credentials only.
