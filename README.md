@@ -82,3 +82,7 @@ The web app and Functions worker both read `Email__Connection` and `Email__Sende
 For local development with local admin enabled and email delivery unconfigured, the code appears in the web server console on loopback. Keep the worker's email settings unset to avoid sending mail during local tests.
 
 Set `QuoteQueueName` and `PaymentQueue` on both processes. Local development uses `quote-requests` and `blinds-payments`. Azure uses `quote-requests-azure` and `blinds-payments-azure`. Apply EF migrations through `QuoteNotification` before starting either process. Assign legacy records only after confirming their owner.
+
+## License
+
+[MIT License](LICENSE).
