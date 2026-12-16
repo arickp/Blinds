@@ -15,7 +15,7 @@ builder.Services.AddLocalization(options => options.ResourcesPath = "Resources")
 builder.Services.AddControllersWithViews().AddDataAnnotationsLocalization(options =>
     options.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(UiText)));
 builder.Services.AddDbContext<BlindsDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString(Constants.BlindsConnectionName)
+    options.AddInterceptors(new AzureSqlConnectionRetry()).UseSqlServer(builder.Configuration.GetConnectionString(Constants.BlindsConnectionName)
         ?? throw new InvalidOperationException("Configure the Blinds connection string.")));
 
 // Register Azure Service Bus client
