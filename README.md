@@ -4,6 +4,8 @@ Blinds is an ASP.NET Core application for quoting custom window blinds and sched
 
 [Open Blinds on Azure](https://blinds-avh6fbaafeabhdfu.westus3-01.azurewebsites.net/) · [Browse all screenshots](Screenshots/) · [Set up sandbox checkout](SANDBOX.md)
 
+[Project summary (PDF)](docs/blinds-summary.pdf) - customer workflow, Azure architecture, local setup, and testing guide.
+
 ## Azure technologies
 
 - **Azure App Service** hosts the ASP.NET Core web app, including the customer quote form, admin pages, and Stripe webhook endpoint.
