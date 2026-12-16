@@ -34,11 +34,11 @@
                         {
                             <a class="nav-link" href="/account/login">Sign in</a>
                         }
-                        @if (Access.IsAppService && !Context.Request.Headers.ContainsKey("X-MS-CLIENT-PRINCIPAL"))
+                        @if (!Access.DemoMode && Access.IsAppService && !Context.Request.Headers.ContainsKey("X-MS-CLIENT-PRINCIPAL"))
                         {
                             <a class="nav-link" href="/.auth/login/aad?post_login_redirect_uri=/admin/business">Admin sign in</a>
                         }
-                        @if (await Access.IsAdminAsync(Context))
+                        @if (Access.DemoMode || await Access.IsAdminAsync(Context))
                         {
                             <a class="nav-link" asp-controller="AdminInstallations" asp-action="Business">Admin</a>
                         }
@@ -72,7 +72,10 @@
             <span>2026 - <a href="https://github.com/arickp" target="_blank" rel="noopener noreferrer">Eric Popelka</a></span>
             <div class="d-flex gap-3 flex-wrap">
                 <a asp-controller="Home" asp-action="Privacy">@T["Privacy"]</a>
-
+                @if (Access.DemoMode)
+                {
+                    <span class="fw-bold text-danger">Demo Mode</span>
+                }
             </div>
         </div>
     </footer>

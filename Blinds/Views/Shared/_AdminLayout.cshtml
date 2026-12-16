@@ -30,5 +30,10 @@
         </a>
     }
 </nav>
+@inject Blinds.AdminAccess AdminIdentity
+@if (AdminIdentity.DemoMode)
+{
+    <p class="small text-body-secondary">This demo is shared. Changes are saved for everyone. Please use fictional data.</p>
+}
 @RenderBody()
 @await RenderSectionAsync("Scripts", required: false)

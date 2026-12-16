@@ -29,10 +29,16 @@ public sealed class AdminAccess(BlindsDbContext db, IConfiguration config, IWebH
             (IPAddress.TryParse(host, out var address) && IPAddress.IsLoopback(address));
     }
 
+    /// <summary>Public portfolio mode gives every visitor access to the shared admin database.</summary>
+    public bool DemoMode => config.GetValue<bool>("DemoMode");
+
     public bool IsAppService => !string.IsNullOrWhiteSpace(config[Constants.AppServiceInstanceId]);
 
     public async Task<bool> IsAdminAsync(HttpContext context, bool provision = false)
     {
+        // Skip identity checks and role provisioning only for the shared demo.
+        if (DemoMode) return true;
+
         var cancellationToken = context.RequestAborted;
         var request = context.Request;
         if (!IsAppService)
