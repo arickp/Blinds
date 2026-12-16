@@ -1,4 +1,5 @@
 @model QuoteInput
+@inject Blinds.AdminAccess AdminIdentity
 @{
     ViewData["Title"] = T["Request a blind quote"];
 }
@@ -86,8 +87,16 @@
             <p>@T["Allow 30 minutes per blind. Times are in {0}. We send the address to Google Maps to estimate travel.", ViewData["Zone"]!]</p>
             <p>@T["Installation time:"] <output id="installation-minutes" data-minutes-per-blind="@Blinds.Constants.InstallationMinutesPerBlind">@(Model.Blinds.Count * Blinds.Constants.InstallationMinutesPerBlind)</output> @T["minutes"]</p>
             <label asp-for="Installation.Address" class="form-label">@T["Installation address"]</label>
+            @if (AdminIdentity.DemoMode)
+            {
+                <p class="form-text">Use a public landmark for this demo. Visitors can see booking addresses and quote PDFs in Admin.</p>
+            }
             <input asp-for="Installation.Address" data-address-suggestions class="form-control" autocomplete="street-address" />
             <span asp-validation-for="Installation.Address" class="text-danger"></span>
+            <details class="form-text mb-3">
+                <summary class="link-primary">What areas do you serve?</summary>
+                <p class="mt-1">The address must be within 100 miles of @(ViewData["Headquarters"] is string { Length: > 0 } hq ? hq : "our headquarters").</p>
+            </details>
             <div class="row g-3 my-2">
                 <div class="col-sm">
                     <label asp-for="Installation.Date" class="form-label">@T["Date"]</label>

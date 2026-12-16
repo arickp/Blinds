@@ -50,6 +50,7 @@ public class QuotesController(
         {
             var settings = await db.InstallationSettings.AsNoTracking().SingleAsync(cancellationToken);
             ViewData["Zone"] = settings.TimeZoneId;
+            ViewData["Headquarters"] = settings.HeadquartersAddress?.Trim();
             ViewData["TravelEnabled"] = settings.TravelEnabled;
         }
         if (installationEnabled)
@@ -103,7 +104,7 @@ public class QuotesController(
 
         ViewData["UseLocalPreview"] = UseLocalPreview;
         await LoadSpecialistsAsync(cancellationToken);
-        return View(new QuoteInput { Blinds = blinds });
+        return View(new QuoteInput { Blinds = blinds, IncludeInstallation = ViewData["InstallationEnabled"] is true });
     }
 
     [HttpPost]
