@@ -75,6 +75,7 @@ public class BuildQuote(BlindsDbContext db, HttpClient http, QuoteDemoDelay demo
         {
             CustomerEmail = request.CustomerEmail,
             Id = requestId,
+            CreatedAtUtc = DateTimeOffset.UtcNow,
             Style = request.Style,
             Currency = currency.ToLowerInvariant(),
             // Use the same final rounding as the PDF, including conversion fees.

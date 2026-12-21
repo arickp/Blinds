@@ -52,6 +52,8 @@ public class ReconcilePayment(BlindsDbContext db)
                 if (n.Intent == null || n.Subtotal != q.Subtotal || n.Total < q.Subtotal)
                     throw new InvalidDataException("Checkout totals do not match the quote.");
                 q.PaymentIntent = n.Intent;
+                if (q.TotalPaid == 0)
+                    q.PaidAtUtc ??= n.EventTimeUtc?.ToUniversalTime() ?? DateTimeOffset.UtcNow;
                 q.TotalPaid = n.Total;
             }
             else if (q.TotalPaid == 0) q.PaymentState = n.State;

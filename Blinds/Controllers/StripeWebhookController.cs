@@ -49,6 +49,8 @@ public class StripeWebhookController(IConfiguration config) : ControllerBase
             ? value.GetInt64() : 0;
         return new(root.GetProperty("id").GetString()!, id, item.GetProperty("id").GetString()!, state,
             item.GetProperty("payment_intent").GetString(), Amount("amount_subtotal"), Amount("amount_total"),
-            item.GetProperty("currency").GetString()!, Amount("amount_refunded"));
+            item.GetProperty("currency").GetString()!, Amount("amount_refunded"),
+            root.TryGetProperty("created", out var created) && created.TryGetInt64(out var seconds)
+                ? DateTimeOffset.FromUnixTimeSeconds(seconds) : null);
     }
 }

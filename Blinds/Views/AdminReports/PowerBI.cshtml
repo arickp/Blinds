@@ -1,0 +1,21 @@
+@model string
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Power BI";
+}
+<a asp-action="Index">Back to sales and quote analysis</a>
+<h1 class="mt-3">Power BI</h1>
+@if (Model == null)
+{
+    <div class="alert alert-info">
+        No valid report ID is configured. Set <code>PowerBI__SalesReportId</code>
+        to the published sales report GUID in the app environment and restart Blinds.
+    </div>
+}
+else
+{
+    <p>Sign in with an account that has report access. Use the filters inside Power BI.</p>
+    <a href="@Model" target="_blank" rel="noopener noreferrer">Open in a new tab</a>
+    <iframe title="Blinds sales and quote analysis" src="@Model" allowfullscreen
+            class="w-100 border-0 mt-2" style="height:75vh"></iframe>
+}

@@ -27,6 +27,15 @@ public class PaymentTests
     private Notice Event(string state) => new("evt", quote.Id, "cs", state, "pi", 1000, 1083, "usd", 0);
 
     [Fact]
+    public void DuplicatePaymentsRetainOriginalTimestamp()
+    {
+        var paid = DateTimeOffset.Parse("2026-12-17T10:00:00Z");
+        Worker.Apply(quote, Event("Paid") with { EventTimeUtc = paid });
+        Worker.Apply(quote, Event("Paid") with { EventTimeUtc = paid.AddDays(1) });
+        Assert.Equal(paid, quote.PaidAtUtc);
+    }
+
+    [Fact]
     public void DuplicateAndLateEventsDoNotUndoPayment()
     {
         foreach (var state in new[] { "Paid", "Paid", "Processing", "Expired", "Failed" })

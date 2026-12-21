@@ -10,6 +10,12 @@ public class QuoteDocument
 
     /// <summary>Set after the mail provider accepts the quote notification.</summary>
     public DateTimeOffset? EmailSentAt { get; set; }
+    /// <summary>UTC time the worker created this quote. Historical estimates are marked separately.</summary>
+    public DateTimeOffset CreatedAtUtc { get; set; }
+    public bool CreationDateEstimated { get; set; }
+    /// <summary>Time of the first successful Stripe event. Older payment dates may be unknown.</summary>
+    public DateTimeOffset? PaidAtUtc { get; set; }
+
     public Guid Id { get; set; }
     // Freeze the PDF amounts in minor units. Legacy PDFs have zero and cannot be charged.
     // Frozen product totals in checkout currency, independent of later catalog edits.
@@ -35,5 +41,5 @@ public record CatalogItem(string Id, string ProductId);
 
 /// <summary>Minimal verified facts sent to the worker instead of a customer payload.</summary>
 public record PaymentNotice(string EventId, Guid QuoteId, string SessionId, string State,
-    string? Intent, long Subtotal, long Total, string Currency, long Refund);
+    string? Intent, long Subtotal, long Total, string Currency, long Refund, DateTimeOffset? EventTimeUtc = null);
 public record ProcessedPayment(string Id);

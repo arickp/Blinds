@@ -519,8 +519,16 @@ namespace Blinds.Migrations
                     b.Property<DateTimeOffset?>("CheckoutDeadline")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetimeoffset")
+                        .HasDefaultValueSql("TODATETIMEOFFSET(SYSUTCDATETIME(), '+00:00')");
+
+                    b.Property<bool>("CreationDateEstimated")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Currency")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("CustomerEmail")
                         .HasMaxLength(254)
@@ -532,6 +540,9 @@ namespace Blinds.Migrations
 
                     b.Property<long>("Labor")
                         .HasColumnType("bigint");
+
+                    b.Property<DateTimeOffset?>("PaidAtUtc")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("PaymentIntent")
                         .HasColumnType("nvarchar(max)");
@@ -565,6 +576,8 @@ namespace Blinds.Migrations
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Currency", "CreatedAtUtc");
 
                     b.ToTable("QuoteDocuments");
                 });

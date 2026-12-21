@@ -32,6 +32,10 @@ public class BlindsDbContext(DbContextOptions<BlindsDbContext> options) : DbCont
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<QuoteDocument>().Property(q => q.CreatedAtUtc)
+            .HasDefaultValueSql("TODATETIMEOFFSET(SYSUTCDATETIME(), '+00:00')");
+        modelBuilder.Entity<QuoteDocument>().HasIndex(q => new { q.Currency, q.CreatedAtUtc });
+
         modelBuilder.Entity<ApiBudget>().HasData(
             new ApiBudget { Service = "Places" }, new ApiBudget { Service = "Routes" });
         modelBuilder.Entity<Material>().HasData(
