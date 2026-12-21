@@ -4,6 +4,8 @@ Blinds is an ASP.NET Core application for quoting custom window blinds and sched
 
 [Open Blinds on Azure](https://blinds-avh6fbaafeabhdfu.westus3-01.azurewebsites.net/) · [Browse all screenshots](Screenshots/) · [Set up sandbox checkout](SANDBOX.md)
 
+[Project summary (PDF)](docs/blinds-summary.pdf) - customer workflow, Azure architecture, local setup, and testing guide.
+
 ## Azure technologies
 
 - **Azure App Service** hosts the ASP.NET Core web app, including the customer quote form, admin pages, and Stripe webhook endpoint.
@@ -90,3 +92,7 @@ Open [Admin](https://blinds-avh6fbaafeabhdfu.westus3-01.azurewebsites.net/admin/
 Demo Mode bypasses admin identity checks for every visitor. Edits and deletions persist in the configured database and affect all visitors. Booking addresses and linked PDFs are public. Use only fictional data and a dedicated demo database. Customer pages still require sign-in. Disable Demo Mode before using real customer records.
 
 When installation is available, new quotes include it by default. The service area uses the configured headquarters address. Only use a public business address because the quote form displays it. Checkout accepts Stripe test credentials only.
+
+## License
+
+[MIT License](LICENSE).
